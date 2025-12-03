@@ -1,0 +1,13 @@
+services:
+  api:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      - PORT=3000
+      - DATABASE_URL=sqlite:///./qa_database.db
+      - OLLAMA_URL=http://localhost:11434  # localhost теперь будет хост
+      - OLLAMA_MODEL=mistral
+    volumes:
+      - .:/app
+    network_mode: "host" 
