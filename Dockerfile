@@ -18,7 +18,7 @@ RUN pip install --upgrade pip && \
 COPY . .
 
 # Переменные окружения
-ENV PORT=3000
+ENV PORT=8091
 EXPOSE ${PORT}
 
 # Команда запуска

@@ -1,31 +1,43 @@
 from sqlalchemy import create_engine
 from sqlalchemy.ext.declarative import declarative_base
 from sqlalchemy.orm import sessionmaker
-from conf import settings
+from pydantic_settings import BaseSettings
 
-# Создаем движок для подключения к БД
+
+class Settings(BaseSettings):
+    database_url: str = "sqlite:///./qa_database.db"
+    
+    # Настройки веб-сервера
+    app_host: str = "0.0.0.0"
+    app_port: int = 3000
+    debug: bool = True
+
+    class Config:
+        env_file = ".env"
+
+# Создаем экземпляр настроек
+settings = Settings()
+
 engine = create_engine(
     settings.database_url,
     connect_args={"check_same_thread": False}  # Для SQLite в многопоточной среде
 )
 
-# Фабрика сессий для работы с БД
+# Сессии для работы с БД
 SessionLocal = sessionmaker(
     autocommit=False, 
     autoflush=False, 
     bind=engine
 )
 
-# Базовый класс для всех моделей
 Base = declarative_base()
 
 def get_db():
     """
-    Dependency для получения сессии БД.
     Создает сессию для каждого HTTP запроса.
     """
     db = SessionLocal()
     try:
-        yield db
+        yield db # Отдаём сессию БД
     finally:
         db.close()

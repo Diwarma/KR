@@ -16,9 +16,9 @@ class LLMService:
         
         try:
             # Подготовка запроса к Ollama
-            prompt = f"Ты - полезный AI-ассистент. Ответь на вопрос кратко и точно.\n\nВопрос: {question}\n\nОтвет:"
+            prompt = f"Ответь на вопрос кратко и точно. 2-3 предложения.Избегай избыточных объяснений и лишних деталей.\n\nВопрос: {question}\n\nОтвет:"
             
-            async with httpx.AsyncClient(timeout=60.0) as client:
+            async with httpx.AsyncClient(timeout=180.0) as client:
                 response = await client.post(
                     f"{self.api_url}/api/generate",
                     json={

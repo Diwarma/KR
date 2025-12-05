@@ -1,4 +1,12 @@
 services:
+  ollama:
+    image: ollama/ollama:latest
+    ports:
+      - "11435:11434"
+    volumes:
+      - ollama_data:/root/.ollama
+    restart: unless-stopped
+
   api:
     build: .
     ports:
@@ -6,8 +14,13 @@ services:
     environment:
       - PORT=3000
       - DATABASE_URL=sqlite:///./qa_database.db
-      - OLLAMA_URL=http://localhost:11434  # localhost теперь будет хост
-      - OLLAMA_MODEL=mistral
+      - OLLAMA_URL=http://ollama:11434  # Подключение внутри Docker сети
+      - OLLAMA_MODEL=tinyllama
     volumes:
       - .:/app
-    network_mode: "host" 
+    depends_on:
+      - ollama
+    restart: unless-stopped
+
+volumes:
+  ollama_data:
