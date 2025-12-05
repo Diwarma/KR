@@ -24,7 +24,7 @@ class LLMService:
                     json={
                         "model": self.model,
                         "prompt": prompt,
-                        "stream": False
+                        "stream": False # Получить весь ответ сразу
                     }
                 )
                 
