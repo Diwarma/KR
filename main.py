@@ -31,7 +31,7 @@ class QuestionResponse(BaseModel):
 async def ask_question(request: QuestionRequest, db: Session = Depends(get_db)):
     try:
         # Получаем ответ от LLM
-        llm_response = await llm_service.ask_question(request.question)
+        llm_response = await llm.ask_question(request.question)
         
         # Сохраняем в БД
         db_qa = models.QAHistory(
